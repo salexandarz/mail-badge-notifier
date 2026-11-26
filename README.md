@@ -3,16 +3,14 @@
 Unread mail taskbar badges for **Thunderbird** and **Betterbird** on Linux, featuring a headless background `systemd` user service, a seamless GUI wrapper, XDG Base Directory compliance, and native messaging integration.
 
   <img src="assets/cairo-dock-badge.png" width="600" alt="Cairo-Dock unread badge in action">
-### ⚠️ Important Notice Regarding Thunderbird 159.0+
+### ⚠️ Important Notice Regarding Thunderbird 161.0+
 
-Starting with **Thunderbird 159.0**, Mozilla added basic unread indicators to Linux system tray icons (showing unread status and count in the hover tooltip on supported X11/AppIndicator setups). However, **mail-badge-notifier** remains essential for modern Linux desktops—especially **KDE Plasma 6 on Wayland**—for several key reasons:
+Starting with **Thunderbird 161.0** (native unread count badges on *"supported Linux taskbars"*), Mozilla has gradually added basic desktop integration on Linux. However, **mail-badge-notifier** remains essential for modern Linux desktops—especially **KDE Plasma 6 on Wayland**, docks like **Cairo-Dock**, and **Betterbird** users—for several key reasons:
 
-1. **Taskbar / Dock Numeric Badges (`Unity.LauncherEntry`):** Thunderbird 159.0+ still does not emit `com.canonical.Unity.LauncherEntry` D-Bus signals to display numeric unread counters directly on your taskbar or dock icon.
-2. **KDE Plasma & Wayland Tray Limitations:** On pure Wayland sessions (such as KDE Plasma 6), Thunderbird's native system tray option is unavailable/hidden because it relies on legacy GTK/X11 tray mechanisms rather than Freedesktop `StatusNotifierItem` (SNI).
-3. **True Headless Background Operation:** Standard Thunderbird terminates its process when you close the main window. Our `systemd` user service allows mail monitoring and badge updates to continue **even when the main window is completely closed**, without profile locking conflicts.
-4. **Betterbird & Cairo-Dock Support:** Betterbird users and specialized docks (like Cairo-Dock) rely on explicit `Unity.LauncherEntry` D-Bus signals provided by this bridge.
-
-*Compatibility Note:* Tested in production with Thunderbird 159.0+ on Arch Linux / KDE Plasma (Wayland) with zero D-Bus signal conflicts or counter flickering.
+1. **True Headless Background Operation:** Standard Thunderbird requires an open GUI window/session in the background to emit native taskbar signals and terminates its process when closed. Our `systemd` user service allows mail monitoring and badge updates to continue **even when the main window is completely closed**, without profile locking conflicts.
+2. **Parallel Thunderbird & Betterbird Support:** While Betterbird provides built-in system tray indicators (*Close/Minimize to Tray*), it relies on tray icons rather than taskbar/dock launcher badges. `mail-badge-notifier` delivers consistent `Unity.LauncherEntry` badges for Betterbird as well as parallel Thunderbird + Betterbird setups.
+3. **Consistent D-Bus Delivery (`Unity.LauncherEntry`):** Directly emits `com.canonical.Unity.LauncherEntry` D-Bus signals without relying on how the main application window handles Wayland/X11 taskbar integration or legacy GTK tray quirks.
+4. **Zero Signal Conflicts:** Tested on Arch Linux / KDE Plasma (Wayland) alongside recent Thunderbird builds with zero D-Bus signal collisions or counter flickering.
 
 ---
 
@@ -35,7 +33,7 @@ This project is a heavily refactored, modernized, and XDG-compliant fork of [bak
 
 ## Why This Exists
 
-Thunderbird and Betterbird include an "App icon badge" setting, but on Linux, they do not natively output unread badge counts to the taskbar/dock out of the box. Desktop environments like KDE Plasma support these badges via the `com.canonical.Unity.LauncherEntry` D-Bus API. 
+While Thunderbird 161.0+ introduced basic native unread count badges on supported Linux taskbars, they still depend on an active GUI window/session and specific desktop protocol support—and do not cover headless background operation or Betterbird taskbar/dock launcher icons. Desktop environments like KDE Plasma and docks like Cairo-Dock support launcher badges via the `com.canonical.Unity.LauncherEntry` D-Bus API.
 
 This project bridges that gap:
 1. **WebExtension Add-on:** Monitors all configured mail inboxes and calculates the total unread message count.
