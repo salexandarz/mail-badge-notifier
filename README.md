@@ -3,7 +3,9 @@
 Unread mail taskbar badges for **Thunderbird** and **Betterbird** on Linux, featuring a headless background `systemd` user service, a seamless GUI wrapper, XDG Base Directory compliance, and native messaging integration.
 
   <img src="assets/cairo-dock-badge.png" width="600" alt="Cairo-Dock unread badge in action">
+  
 ### ⚠️ Important Notice Regarding Thunderbird 161.0+
+
 
 Starting with **Thunderbird 161.0** (native unread count badges on *"supported Linux taskbars"*), Mozilla has gradually added basic desktop integration on Linux. However, **mail-badge-notifier** remains essential for modern Linux desktops—especially **KDE Plasma 6 on Wayland**, docks like **Cairo-Dock**, and **Betterbird** users—for several key reasons:
 
